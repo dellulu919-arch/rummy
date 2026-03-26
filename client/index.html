@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Indian Rummy Multiplayer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="screen flex-center active bg-dark-ornate">
+    <div class="logo-container">
+      <h1 class="logo-text animate-pulse">🃏 Rummy Elite</h1>
+      <p class="tagline gold-text">The Ultimate 13-Card Experience</p>
+    </div>
+  </div>
+
+  <!-- Login / Register Screen -->
+  <div id="login-screen" class="screen flex-center bg-gradient">
+    <div class="card glass-panel text-center">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Log in to join the game</p>
+
+      <div class="input-group" id="mobile-group">
+        <input type="tel" id="mobile-number" placeholder="Mobile Number" class="input-field" maxlength="10" />
+        <button id="btn-otp" class="btn btn-primary">Get OTP</button>
+      </div>
+
+      <div class="input-group" id="otp-group" style="display: none;">
+        <input type="text" id="otp-input" placeholder="Enter OTP" class="input-field" maxlength="4" />
+        <button id="btn-verify" class="btn btn-primary">Verify</button>
+      </div>
+
+      <div class="divider"><span>OR</span></div>
+      
+      <div id="recaptcha-container"></div>
+
+      <button id="btn-guest" class="btn btn-secondary w-full">Play as Guest</button>
+    </div>
+  </div>
+
+  <!-- Home Lobby -->
+  <div id="home-screen" class="screen bg-dark-ornate">
+    <!-- Navbar -->
+    <nav class="navbar gold-border-bottom">
+      <div class="top-bar-container">
+        <div class="nav-brand">
+          <span style="font-size: 2rem;">👑</span> Rummy Elite
+        </div>
+        <div class="nav-right">
+          <div class="coin-balance gold-panel" id="wallet-trigger" style="cursor: pointer;">
+            <span class="coin-icon">💰</span> ₹<span id="user-cash">0.00</span>
+          </div>
+          <button id="btn-profile" class="icon-btn gold-border">👤</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Lobby Content -->
+    <div class="lobby-content">
+      <div class="welcome-card gold-panel">
+        <h2 class="gold-text">Welcome, <span id="welcome-user">Player</span>!</h2>
+        <p>Level <span id="user-level">1</span></p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 30%;"></div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h3 class="section-header">Select Match</h3>
+      </div>
+
+      <div class="game-modes">
+        <div id="btn-quick-match" class="mode-card quick-match">
+          <div class="mode-icon">⚡</div>
+          <h3>Quick Match</h3>
+          <p>Play Instantly</p>
+        </div>
+
+        <div id="btn-practice" class="mode-card practice">
+          <div class="mode-icon">🤖</div>
+          <h3>Practice</h3>
+          <p>vs Single AI</p>
+        </div>
+
+        <div id="btn-tournament" class="mode-card tournament">
+          <div class="mode-icon">🏆</div>
+          <h3>Tournament</h3>
+          <p>Win Big</p>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btn-add-cash" class="action-btn btn-glossy">
+          <span>➕</span> Add Cash
+        </button>
+        <button id="btn-leaderboard" class="action-btn btn-glossy">
+          <span>👑</span> Leaderboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wallet Modal -->
+  <div id="wallet-modal" class="screen flex-center glass-bg" style="z-index: 100;">
+    <div class="card gold-panel text-center" style="width: 90%; max-width: 400px; padding: 2rem;">
+      <h2 class="gold-text">My Wallet</h2>
+      <div style="margin: 1.5rem 0; font-size: 2.5rem; font-weight: 800; color: #ffd700;">
+        ₹<span id="wallet-balance">0.00</span>
+      </div>
+
+      <div class="tabs" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+        <button id="tab-add" class="btn btn-primary" style="flex: 1;">Add Cash</button>
+        <button id="tab-withdraw" class="btn btn-secondary" style="flex: 1;">Withdraw</button>
+      </div>
+
+      <div id="add-cash-section">
+        <div class="input-group">
+          <input type="number" id="cash-amount" placeholder="Enter Amount" class="input-field" value="100" />
+        </div>
+        <button id="btn-pay-upi" class="btn btn-gold w-full" style="padding: 1rem;">Pay via UPI</button>
+      </div>
+
+      <div id="withdraw-section" style="display: none;">
+        <div class="input-group">
+          <input type="text" id="upi-id" placeholder="Enter UPI ID (e.g. user@oksbi)" class="input-field" />
+        </div>
+        <div class="input-group">
+          <input type="number" id="withdraw-amount" placeholder="Amount to Withdraw" class="input-field" />
+        </div>
+        <button id="btn-withdraw-confirm" class="btn btn-primary w-full">Confirm Withdrawal</button>
+      </div>
+
+      <button id="btn-close-wallet" class="btn btn-secondary w-full" style="margin-top: 1rem;">Close</button>
+    </div>
+  </div>
+
+  <!-- Game Table Screen -->
+  <div id="game-screen" class="screen bg-dark-ornate">
+    <nav class="navbar gold-border-bottom" style="padding: 0.5rem 1rem;">
+      <button id="btn-leave-game" class="btn btn-secondary" style="padding: 0.5rem;">⬅ Leave</button>
+      <div class="table-info gold-text">Table #101 • Points: <span id="table-points">0.1</span></div>
+      <button class="icon-btn gold-border">💬</button>
+    </nav>
+
+    <!-- Table Area -->
+    <div id="table-area" class="table-area">
+      <!-- Opponents (Top) -->
+      <div class="opponents-container">
+        <!-- Dynamically populated -->
+        <div class="opponent-slot">
+            <div class="avatar-frame"></div>
+            <div class="opponent-name">Player 2</div>
+        </div>
+      </div>
+
+      <!-- OG Oval Game Table -->
+      <div class="game-table">
+        <div class="center-table">
+            <div class="deck-area">
+                <div class="deck closed-deck" id="closed-deck">
+                    <div class="card-back"></div>
+                    <div class="deck-count">52</div>
+                </div>
+                <div class="deck open-deck" id="open-deck">
+                    <!-- Top discard card -->
+                </div>
+            </div>
+            <div class="joker-indicator" id="joker-indicator">
+                <div class="joker-label">Joker</div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player Hand -->
+    <div class="player-area">
+      <div class="player-controls">
+        <button id="btn-sort" class="btn btn-glossy">Sort 🃏</button>
+        <button id="btn-group" class="btn btn-secondary">Group</button>
+        <div class="timer-bar">
+          <div class="timer-fill" id="player-timer"></div>
+        </div>
+        <button id="btn-drop" class="btn btn-secondary">Drop</button>
+        <button id="btn-declare" class="btn btn-glossy">DECLARE 👑</button>
+      </div>
+
+      <div class="hand-container" id="player-hand">
+        <!-- Cards go here, drag/drop enabled -->
+      </div>
+    </div>
+
+    <!-- Turn Indicator Overlay -->
+    <div id="turn-announcement" class="turn-announcement">
+      <span id="turn-text">YOUR TURN</span>
+    </div>
+
+    <!-- Result Modal (Game Over) -->
+    <div id="result-modal" class="modal-overlay">
+      <div class="modal-content gold-panel animate-zoom">
+        <h2 class="gold-text">Game Over</h2>
+        <div id="result-table-container">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Status</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody id="result-tbody">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+        </div>
+        <div class="result-footer">
+          <button id="btn-result-lobby" class="btn btn-gold">Back to Lobby</button>
+          <button id="btn-result-play" class="btn btn-primary">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Screen -->
+  <div id="leaderboard-screen" class="screen bg-gradient">
+    <nav class="navbar glass-navbar">
+      <button id="btn-back-leaderboard" class="btn btn-secondary">⬅ Back</button>
+      <h2>Leaderboard 🏆</h2>
+      <div style="width: 70px;"></div>
+    </nav>
+    <div class="lobby-content">
+      <div class="glass-panel w-full">Top Players</div>
+    </div>
+  </div>
+
+  <!-- Profile Screen -->
+  <div id="profile-screen" class="screen bg-gradient">
+    <nav class="navbar glass-navbar">
+      <button id="btn-back-profile" class="btn btn-secondary">⬅ Back</button>
+      <h2>Profile 👤</h2>
+      <div style="width: 70px;"></div>
+    </nav>
+    <div class="lobby-content">
+      <div class="glass-panel w-full text-center">
+        <div class="profile-avatar" style="font-size: 4rem;">🧑‍💻</div>
+        <h2 id="profile-name">Guest Player</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewards Screen -->
+  <div id="rewards-screen" class="screen bg-gradient">
+    <nav class="navbar glass-navbar">
+      <button id="btn-back-rewards" class="btn btn-secondary">⬅ Back</button>
+      <h2>Rewards 🎁</h2>
+      <div style="width: 70px;"></div>
+    </nav>
+    <div class="lobby-content">
+      <div class="glass-panel w-full text-center">
+        <div class="daily-reward" style="font-size: 3rem;">🪙 500</div>
+        <button class="btn btn-primary" style="margin-top: 1rem;">Claim Daily Bonus</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

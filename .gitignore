@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment & Secrets
+.env
+.env.local
+firebase-key.json
+
+# Capacitor
+android/
+ios/
+.cap/
